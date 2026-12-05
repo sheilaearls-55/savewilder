@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Parent-led campaign to keep Laura Ingalls Wilder Elementary in Woodinville open. Sign the petition and write LWSD.">
+<meta name="description" content="Parent-led campaign to keep Laura Ingalls Wilder Elementary in Woodinville open. LWSD's draft Scenario C keeps Wilder open. Send feedback by December 18.">
 <title>Save Wilder</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -45,6 +45,35 @@ h1 span{color:var(--green)}
 .hero-text{font-size:1.15rem;max-width:58ch}
 .status{display:flex;gap:.6rem;align-items:flex-start;background:var(--green-soft);border-radius:10px;padding:.85rem 1rem;font-size:.95rem}
 .status b{white-space:nowrap}
+.status-block{display:flex;flex-direction:column;gap:.6rem;background:var(--green-soft);border-radius:10px;padding:1rem 1.1rem;font-size:.95rem}
+.status-block ul{margin:0;padding-left:1.2rem;display:flex;flex-direction:column;gap:.2rem}
+.status-block li::marker{color:var(--green)}
+.status-block .updated{font-size:.8rem;color:var(--muted)}
+.hero-headline{font-family:var(--display);font-size:clamp(1.5rem,4.2vw,2.1rem);font-weight:700;line-height:1.15;text-wrap:balance}
+.deadline{display:inline-block;background:var(--yellow);color:var(--on-yellow);font-weight:700;border-radius:6px;padding:0 .4rem}
+
+/* Family table */
+.table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.family{width:100%;border-collapse:collapse;font-size:.92rem;min-width:34rem}
+.family th,.family td{text-align:left;vertical-align:top;padding:.65rem .75rem;border-bottom:1px solid var(--line)}
+.family thead th{font-family:var(--display);font-size:.95rem;background:var(--green-soft)}
+.family tbody tr:last-child th,.family tbody tr:last-child td{border-bottom:0}
+.family tbody th{font-weight:600;width:30%}
+.family .keep{color:var(--green);font-weight:700}
+.callout{border-left:4px solid var(--yellow);background:var(--surface);border-radius:0 8px 8px 0;padding:.75rem 1rem}
+.maps{display:flex;flex-wrap:wrap;gap:.4rem 1rem;font-size:.92rem}
+@media (max-width:620px){
+  .table-scroll{border:0;background:transparent;overflow:visible}
+  .family{min-width:0}
+  .family thead{display:none}
+  .family tbody,.family tr,.family th,.family td{display:block;width:auto}
+  .family tr{background:var(--surface);border:1px solid var(--line);border-radius:10px;margin-bottom:.75rem;overflow:hidden}
+  .family tbody th{background:var(--green-soft);font-family:var(--display);width:auto}
+  .family td{display:grid;grid-template-columns:6.5rem 1fr;gap:.75rem}
+  .family td::before{content:attr(data-label);font-weight:700;color:var(--muted)}
+  .family tbody tr:last-child td{border-bottom:1px solid var(--line)}
+  .family tr td:last-child{border-bottom:0!important}
+}
 .actions{display:flex;flex-wrap:wrap;gap:.75rem}
 .btn{display:inline-flex;align-items:center;gap:.5rem;font-weight:700;text-decoration:none;border-radius:999px;padding:.85rem 1.4rem;font-size:1rem;border:2px solid transparent}
 .btn-primary{background:var(--yellow);color:var(--on-yellow)}
@@ -61,11 +90,14 @@ h1 span{color:var(--green)}
 .gauge{display:flex;flex-direction:column;gap:.5rem}
 .gauge-label{display:flex;justify-content:space-between;font-size:.85rem;color:var(--muted);font-variant-numeric:tabular-nums}
 .track{position:relative;height:30px;background:var(--surface);border:1px solid var(--line);border-radius:6px;overflow:hidden}
-.fill{position:absolute;inset:0 auto 0 0;width:64.7%;background:var(--green)}
+.fill{position:absolute;inset:0 auto 0 0;width:64%;background:var(--muted)}
+.fill-c{width:89%;background:var(--green)}
+.gauge-row{display:flex;flex-direction:column;gap:.35rem}
+.gauge-row h3{font-size:1rem}
 .target{position:absolute;top:0;bottom:0;left:80%;width:10%;background:repeating-linear-gradient(135deg,var(--yellow) 0 6px,transparent 6px 12px);opacity:.85}
 .legend{display:flex;flex-wrap:wrap;gap:.4rem 1.25rem;font-size:.85rem;color:var(--muted)}
 .legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:.4rem;vertical-align:-1px}
-.lg-fill{background:var(--green)} .lg-target{background:repeating-linear-gradient(135deg,var(--yellow) 0 3px,transparent 3px 6px);border:1px solid var(--yellow)}
+.lg-fill{background:var(--muted)} .lg-fill-c{background:var(--green)}.lg-target{background:repeating-linear-gradient(135deg,var(--yellow) 0 3px,transparent 3px 6px);border:1px solid var(--yellow)}
 .lg-empty{background:var(--surface);border:1px solid var(--line)}
 .note{font-size:.82rem;color:var(--muted)}
 
@@ -129,36 +161,81 @@ footer ul{margin:0;padding-left:1.1rem}
   <div class="wrap">
     <p class="eyebrow">Wilder Elementary · Woodinville</p>
     <h1>Save <span>Wilder</span></h1>
-    <p class="hero-text">Lake Washington School District is deciding which schools to consolidate or close. We're asking LWSD to evaluate alternatives first, using current enrollment and housing data, the full costs of closure, and the impact on children, families and existing programs.</p>
+    <p class="hero-headline">Wilder works. The district's own plan proves it.</p>
+    <p class="hero-text">LWSD's draft Scenario C keeps Wilder open and fills it to about 88%. Tell the district to keep that option on the table. <span class="deadline">Feedback is due December 18.</span></p>
     <div class="actions">
-      <a class="btn btn-primary" href="https://tinyurl.com/savewilder" target="_blank" rel="noopener">Sign the petition →</a>
-      <a class="btn btn-ghost" href="#help">Write the district</a>
+      <a class="btn btn-primary" href="https://tejoin.com/participate/671434576" target="_blank" rel="noopener">Send feedback to LWSD by Dec 18 →</a>
+      <a class="btn btn-ghost" href="#family">See where your kids would go</a>
+      <a class="btn btn-ghost" href="#dates">Attend an open house</a>
     </div>
-    <p class="status"><b>Where things stand:</b> <span>No school has been chosen for closure yet. The final recommendation goes to the school board on March 22, 2027, and any changes take effect in September 2028.</span></p>
+    <div class="status-block">
+      <p><b>Where things stand.</b> LWSD has released three draft scenarios for the Redmond High School feeder area, which includes Wilder. They are drafts, not final recommendations, and the district says public feedback will shape the next round.</p>
+      <ul>
+        <li><b>Scenario A:</b> Wilder and Einstein close.</li>
+        <li><b>Scenario B:</b> Wilder and Mann close.</li>
+        <li><b>Scenario C:</b> Mann and Einstein close. Wilder stays open and grows to about 88% full.</li>
+      </ul>
+      <p>Each of the three schools closes in two scenarios and stays open in one. Nothing has been decided, which is why your feedback matters now. The boundary committee recommends; the school board decides. Read the <a href="https://www.lwsd.org/realignment/december-2026-open-house-scenarios" target="_blank" rel="noopener">scenarios on the LWSD site</a> (choose the Redmond tab).</p>
+      <p class="updated">Updated December 4, 2026</p>
+    </div>
   </div>
 </header>
+
+<section id="family">
+  <div class="wrap">
+    <p class="eyebrow">What it means for your family</p>
+    <h2>Where would my kids go?</h2>
+    <p class="lede">If Wilder closes under Scenario A or B, today's Wilder area is split among three schools. Avondale Road and Novelty Hill Road are the main dividing lines. Check your street on the district maps to be sure.</p>
+    <div class="table-scroll">
+      <table class="family">
+        <thead>
+          <tr><th scope="col">Where you live (today's Wilder area)</th><th scope="col">Scenario A</th><th scope="col">Scenario B</th><th scope="col">Scenario C</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">West of Avondale Rd NE</th><td data-label="Scenario A"><span>Clara Barton ES, then Timberline MS</span></td><td data-label="Scenario B"><span>Clara Barton ES, then <b>Redmond MS</b></span></td><td class="keep" data-label="Scenario C"><span>Wilder ES, then Timberline MS</span></td></tr>
+          <tr><th scope="row">East of Avondale, north of Novelty Hill Rd</th><td data-label="Scenario A"><span>Ella Baker ES, then Timberline MS</span></td><td data-label="Scenario B"><span>Ella Baker ES, then Timberline MS</span></td><td class="keep" data-label="Scenario C"><span>Wilder ES, then Timberline MS</span></td></tr>
+          <tr><th scope="row">South of Novelty Hill, between 208th Ct NE and NE 104th Pl</th><td data-label="Scenario A"><span>Rosa Parks ES, then Timberline MS</span></td><td data-label="Scenario B"><span>Rosa Parks ES, then Timberline MS</span></td><td data-label="Scenario C"><span>Rosa Parks ES, then Timberline MS</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="callout">Scenario B also splits Wilder friends at middle school. Families west of Avondale would go to Redmond MS while everyone else goes to Timberline.</p>
+    <p class="maps"><b>District maps:</b>
+      <a href="https://resources.finalsite.net/images/v1796169451/lwsdorg/uyglk4zq3fatgwv1x013/EastRedAreaCurrentMap.pdf" target="_blank" rel="noopener">Today's boundaries</a>
+      <a href="https://resources.finalsite.net/images/v1796170100/lwsdorg/xx6lfavfnhpeftmrh95t/EastRedAreaScenarioAMap.pdf" target="_blank" rel="noopener">Scenario A</a>
+      <a href="https://resources.finalsite.net/images/v1796170606/lwsdorg/trmr9qwbbjycrp8n3gfs/EastRedAreaScenarioBMap.pdf" target="_blank" rel="noopener">Scenario B</a>
+      <a href="https://resources.finalsite.net/images/v1796170714/lwsdorg/aygtnfi8uxtl6oqzkxv8/EastRedAreaScenarioCMap.pdf" target="_blank" rel="noopener">Scenario C</a>
+    </p>
+    <p><b>Longer trips for our littlest learners.</b> Closing Wilder would send many families two to three times as far, and kindergartners would make that trip every day.</p>
+  </div>
+</section>
 
 <section id="numbers">
   <div class="wrap">
     <p class="eyebrow">Wilder by the numbers</p>
-    <h2>Room to grow, in real classrooms</h2>
-    <p class="lede">LWSD measures each school against its permanent capacity, not portables, and aims to use 80–90% of it. Wilder has space to help the district reach that goal.</p>
+    <h2>Scenario C fills Wilder</h2>
+    <p class="lede">LWSD aims to use 80–90% of each school's permanent capacity. Under today's boundaries Wilder sits well below that. Under the district's own Scenario C, it lands inside the target.</p>
     <div class="facts">
-      <div class="fact"><strong>238</strong><span>students enrolled (Oct 2025)</span></div>
-      <div class="fact"><strong>368</strong><span>seats in permanent classrooms</span></div>
-      <div class="fact"><strong>~130</strong><span>empty permanent seats</span></div>
+      <div class="fact"><strong>236</strong><span>students enrolled (2026–27)</span></div>
+      <div class="fact"><strong>64%</strong><span>of permanent seats used today</span></div>
+      <div class="fact"><strong>~88%</strong><span>full under Scenario C, 2028–2035</span></div>
       <div class="fact"><strong>Top 2%</strong><span>of Washington elementaries (16th of 1,138)</span></div>
     </div>
-    <div class="gauge" role="img" aria-label="Wilder uses 65 percent of its 368 permanent seats. The district's target range is 80 to 90 percent.">
-      <div class="gauge-label"><span>0 seats</span><span>65% used today</span><span>368 seats</span></div>
-      <div class="track"><div class="fill"></div><div class="target"></div></div>
+    <div class="gauge">
+      <div class="gauge-row" role="img" aria-label="Today Wilder uses 64 percent of its 368 permanent seats, below the district's 80 to 90 percent target.">
+        <h3>Today: 236 students, 368 seats</h3>
+        <div class="track"><div class="fill"></div><div class="target"></div></div>
+      </div>
+      <div class="gauge-row" role="img" aria-label="Under Scenario C in 2028-29, Wilder uses 89 percent of 414 seats, inside the district's 80 to 90 percent target.">
+        <h3>Scenario C, 2028–29: 368 students, 414 seats</h3>
+        <div class="track"><div class="fill fill-c"></div><div class="target"></div></div>
+      </div>
       <div class="legend">
-        <span><i class="lg-fill"></i>238 students today</span>
-        <span><i class="lg-target"></i>District target: 80–90% (295–331 students)</span>
-        <span><i class="lg-empty"></i>Open permanent seats</span>
+        <span><i class="lg-fill"></i>Today: 64%</span>
+        <span><i class="lg-fill-c"></i>Scenario C: 89%</span>
+        <span><i class="lg-target"></i>District target: 80–90%</span>
       </div>
     </div>
-    <p class="note">Enrollment and capacity from LWSD's October 2025 capacity table. Ranking from SchoolDigger, 2026.</p>
+    <p class="note">Under today's boundaries, LWSD projects Wilder at 57% in 2028–29 and 54% by 2035–36. Under Scenario C: 89%, 87% and 88%. Source: LWSD Redmond feeder area current-situation and Scenario C documents, December 2026. Ranking from SchoolDigger, 2026.</p>
   </div>
 </section>
 
@@ -168,26 +245,27 @@ footer ul{margin:0;padding-left:1.1rem}
     <h2>Closing Wilder wouldn't fix the problem</h2>
     <p class="lede">The district's own forecasts and criteria make the case. This isn't only about how much we love our school.</p>
     <div class="reasons">
+      <div class="reason"><span class="big">88%</span><h3>The district's own plan fills Wilder</h3><p>Scenario C brings Wilder to about 88%, inside LWSD's 80–90% target, by adding nearby neighborhoods along Avondale Road.</p></div>
       <div class="reason"><span class="big">69%</span><h3>It leaves the problem in place</h3><p>Wilder and its two Redmond Ridge neighbors share 1,518 permanent seats for a projected 794 students in 2035. Close Wilder, and those schools still sit at about 69%, short of the district's 80–90% goal. That points to a second closure in the same community.</p></div>
       <div class="reason"><span class="big">Least saved</span><h3>It saves the least</h3><p>Each elementary costs $1.5–2.1 million a year to run. As one of the smallest schools, with the leanest staffing, Wilder sits at the low end of that range.</p></div>
       <div class="reason"><span class="big">~437 seats</span><h3>Its capacity is understated</h3><p>Three of Wilder's 23 classrooms host district preschool. Counted as regular classrooms, Wilder holds about 437 students, not 368.</p></div>
       <div class="reason"><span class="big">Above median</span><h3>Condition isn't a reason</h3><p>Wilder's last state building assessment scored above the district median. When an LWSD building scores low, the district rebuilds it rather than closing it.</p></div>
-      <div class="reason"><span class="big">Longest trips</span><h3>Our kids would travel farthest</h3><p>Wilder serves the most spread-out area around it, north and east toward Cottage Lake and Novelty Hill. Reassigning these families means more travel per student than any nearby alternative.</p></div>
-      <div class="reason"><span class="big">Fill it</span><h3>It can be filled instead</h3><p>Wilder is an under-filled school that boundary changes and program placement could bring into the target range, without closing anything.</p></div>
+      <div class="reason"><span class="big">Longest trips</span><h3>Our kids would travel farthest</h3><p>Wilder serves the most spread-out area around it, north and east toward Cottage Lake and Novelty Hill. Closing it would send many families two to three times as far, including our youngest learners.</p></div>
     </div>
-    <p class="note">Sources: LWSD enrollment forecasts (FLO Analytics, middle scenario, Aug 2026); LWSD Six-Year Capital Facilities Plan 2026–2031; LWSD Session 5 (fixed costs); state building condition assessment as reported to the LWSD board (2016 assessment, the most recent published for Wilder).</p>
+    <p class="note">Sources: LWSD draft scenarios, Redmond feeder area (December 2026); LWSD enrollment forecasts (FLO Analytics, middle scenario, Aug 2026); LWSD Six-Year Capital Facilities Plan 2026–2031; LWSD Session 5 (fixed costs); state building condition assessment as reported to the LWSD board (2016 assessment, the most recent published for Wilder).</p>
   </div>
 </section>
 
 <section id="asks">
   <div class="wrap">
     <p class="eyebrow">What we're asking LWSD</p>
-    <h2>Look at every option before closing a school</h2>
+    <h2>Keep Scenario C's Wilder on the table</h2>
     <ol class="asks">
-      <li><span class="n">1</span><div><h3>Fill Wilder first</h3><p>Evaluate boundary adjustments and program placements that bring Wilder to 80–90% of its permanent capacity before considering closure.</p></div></li>
-      <li><span class="n">2</span><div><h3>Use current data</h3><p>Make sure projections reflect recent home sales. Many longtime owners in our neighborhoods have sold to young families with children not yet in school.</p></div></li>
-      <li><span class="n">3</span><div><h3>Publish the full cost</h3><p>Show the net savings of any closure after added busing, upkeep of an empty building, costs at receiving schools and families who leave the district.</p></div></li>
-      <li><span class="n">4</span><div><h3>Weigh the impact on kids and families</h3><p>Wilder is the only LWSD elementary in Woodinville, and its nearest neighbors are more than three miles away by road. Closure would put our littlest learners on long bus rides and disrupt existing programs, including Wilder's preschool classrooms.</p></div></li>
+      <li><span class="n">1</span><div><h3>Keep Scenario C's Wilder configuration</h3><p>Carry Wilder's Scenario C boundaries into the next round of drafts.</p></div></li>
+      <li><span class="n">2</span><div><h3>Explain the 414-seat capacity</h3><p>Publish what Wilder's capacity increase to 414 seats requires and what it costs.</p></div></li>
+      <li><span class="n">3</span><div><h3>Publish bus ride times</h3><p>Show expected bus ride times for every scenario.</p></div></li>
+      <li><span class="n">4</span><div><h3>Keep the Timberline feeder whole</h3><p>Keep Wilder families together in the Timberline Middle School feeder.</p></div></li>
+      <li><span class="n">5</span><div><h3>Publish the cost of each scenario</h3><p>Show what each scenario costs so families can compare them.</p></div></li>
     </ol>
   </div>
 </section>
@@ -195,54 +273,68 @@ footer ul{margin:0;padding-left:1.1rem}
 <section id="help">
   <div class="wrap">
     <p class="eyebrow">How you can help</p>
-    <h2>Three things you can do this week</h2>
+    <h2>Three things you can do before December 18</h2>
     <div class="steps">
       <div class="step">
-        <h3>1. Sign the petition</h3>
-        <p>It takes about 30 seconds. Parents, alumni, staff and neighbors are all welcome. There's a box on the form if you'd like to volunteer for canvassing or outreach.</p>
-        <div class="actions"><a class="btn btn-primary" href="https://tinyurl.com/savewilder" target="_blank" rel="noopener">Sign at savewilder.com/sign →</a></div>
+        <h3>1. Tell LWSD to keep Scenario C. It takes 5 minutes.</h3>
+        <p>The district asks for feedback that is specific and actionable. Feedback is due <b>December 18</b>.</p>
+        <ol class="tips">
+          <li>Open the <a href="https://tejoin.com/participate/671434576" target="_blank" rel="noopener">LWSD feedback form</a> and choose the Redmond feeder area.</li>
+          <li>Say which scenario you support and name the specific piece you want kept.</li>
+          <li>Add one or two sentences about your own family, such as your street, your kids' grades, or your commute.</li>
+          <li>Submit once per adult. Each parent or guardian can send their own.</li>
+        </ol>
+        <div class="actions"><a class="btn btn-primary" href="https://tejoin.com/participate/671434576" target="_blank" rel="noopener">Open the feedback form →</a></div>
+        <div class="letter">
+          <div class="letter-head"><h3>Sample feedback (edit it and make it yours)</h3><button class="copy" type="button" data-copy="sample">Copy text</button></div>
+<pre id="sample">I support Scenario C for the Redmond feeder area and ask the committee to keep its Wilder Elementary open.
+
+Keep the Timberline feeder whole. Today Wilder, Ella Baker and Rosa Parks all feed Timberline MS, and Scenario C keeps it that way. Scenario B splits Wilder: families west of Avondale Road would go to Clara Barton and then Redmond MS, separated from the classmates they started kindergarten with.
+
+Keep the middle schools balanced. Scenarios A and B each overload one middle school while the other sits half-empty. In Scenario A, Timberline reaches 116% in 2028–29 while Redmond MS drops to 71%. Scenario B flips it: Redmond MS reaches 107% while Timberline falls to 75%, and to 55% by 2035. Scenario C keeps both in range, with Timberline at 92% and Redmond MS at 87% in 2028–29.
+
+Keep our youngest learners close to home. Closing Wilder would send kindergartners in the northern part of the area to Ella Baker, two to three times farther away. Five-year-olds would face some of the longest school commutes in the feeder area.
+
+Wilder can be full. Scenario C fills Wilder to about 88% from 2028 on, within the district's 80–90% target.
+
+[Your sentence: where you live, your kids' grades, what the change would mean for your family.]
+
+Please also publish expected bus ride times for every scenario, especially for kindergartners.</pre>
+        </div>
+        <div class="reasons">
+          <div><h3>Do</h3>
+            <ul class="tips">
+              <li>Name Scenario C and the specific outcome you want.</li>
+              <li>Use the district's own numbers.</li>
+              <li>Keep it under 250 words. Pick the two or three points that matter most to your family.</li>
+            </ul>
+          </div>
+          <div><h3>Don't</h3>
+            <ul class="tips">
+              <li>Criticize Mann, Einstein, or specific people.</li>
+              <li>Paste the sample unchanged. Identical submissions tend to count for less.</li>
+              <li>Make claims you can't back up.</li>
+            </ul>
+          </div>
+        </div>
       </div>
 
       <div class="step">
-        <h3>2. Send a short, personal email</h3>
-        <p>A few sentences in your own words carry more weight than a form letter. Send it to all three:</p>
+        <h3>2. Come to the Redmond High School open house</h3>
+        <p><b>Wednesday, December 9, 6–8 p.m., Redmond High School Commons.</b> This is the session for Wilder's feeder area. Come, ask questions, and show the committee Wilder families care.</p>
+      </div>
+
+      <div class="step">
+        <h3>3. Sign, email and share</h3>
+        <p>Sign the petition (about 30 seconds; there's a box if you'd like to volunteer), and share this site with friends and neighbors.</p>
+        <div class="actions"><a class="btn btn-ghost" href="https://tinyurl.com/savewilder" target="_blank" rel="noopener">Sign the petition →</a></div>
+        <div class="addr"><code id="a4">savewilder.com</code><button class="copy" type="button" data-copy="a4">Copy</button></div>
+        <p>You can also email the board, superintendent and boundary committee directly:</p>
         <div class="addr-list">
           <div class="addr"><code id="a1">boardmembers@lwsd.org</code><button class="copy" type="button" data-copy="a1">Copy</button><small>LWSD School Board, who make the final decision</small></div>
           <div class="addr"><code id="a2">superintendent@lwsd.org</code><button class="copy" type="button" data-copy="a2">Copy</button><small>Superintendent Dr. Jon Holmen</small></div>
           <div class="addr"><code id="a3">BoundaryCommittee@lwsd.org</code><button class="copy" type="button" data-copy="a3">Copy</button><small>Boundary &amp; Enrollment Realignment Committee</small></div>
         </div>
-        <h3 style="margin-top:.75rem">Tips for writing it</h3>
-        <ul class="tips">
-          <li>Say who you are: a Wilder parent, alum, staff member or neighbor.</li>
-          <li>Share one specific story about what Wilder means to your family.</li>
-          <li>Make one clear ask, such as "evaluate alternatives before closing Wilder."</li>
-          <li>Keep it under 200 words and keep the tone respectful. District staff are reading a lot of email.</li>
-        </ul>
-        <div class="letter">
-          <div class="letter-head"><h3>Sample to adapt</h3><button class="copy" type="button" data-copy="sample">Copy text</button></div>
-<pre id="sample">Subject: Please keep Wilder Elementary open
-
-Dear Dr. Holmen and Board Directors,
-
-My name is [your name], and [my child is in __ grade at Wilder / I live in the Wilder neighborhood]. I understand LWSD is facing declining enrollment, and I support a careful realignment process.
-
-I'm asking you to keep Wilder open by first evaluating alternatives, such as boundary adjustments or program placements that fill Wilder's empty permanent seats. Please also publish the full net cost of any closure, including added busing.
-
-[One or two sentences about what Wilder means to your family.]
-
-Thank you for your work on this.
-
-[Your name]
-[Neighborhood]</pre>
-        </div>
-        <p class="avoid"><b>Please leave out:</b> criticism of other schools, home values, and anything suggesting the decision has already been made. These make it easier for a letter to be set aside.</p>
-      </div>
-
-      <div class="step">
-        <h3>3. Spread the word and show up</h3>
-        <p>Share this site with at least five friends and neighbors. Every signature counts, whether or not they have kids at Wilder.</p>
-        <div class="addr"><code id="a4">savewilder.com</code><button class="copy" type="button" data-copy="a4">Copy</button></div>
-        <p>Then watch the district's online information sessions, and plan to attend the in-person open houses in December and January. A full room matters. Dates are below.</p>
       </div>
     </div>
   </div>
@@ -253,18 +345,20 @@ Thank you for your work on this.
     <p class="eyebrow">Key dates</p>
     <h2>What happens when</h2>
     <ol class="dates">
-      <li data-date="2026-10-28"><time>Wed, Oct 28</time><div class="what"><b>Info session 5: How decisions will be made</b><span>12 p.m. online. <a href="https://teams.microsoft.com/l/meetup-join/19%3ameeting_MzA4YmUwOWQtMzk1ZS00NzM5LTg5MWEtOTYzZmYyMzg5Yzdl%40thread.v2/0?context=%7B%22Tid%22%3A%221fd4673f-df96-4621-8638-a1d88c4c85d7%22%2C%22Oid%22%3A%228e9a73cc-8293-4c60-b5e3-18cbc379ef93%22%7D" target="_blank" rel="noopener">Join on Teams</a></span></div></li>
-      <li data-date="2026-11-04"><time>Wed, Nov 4</time><div class="what"><b>Info session 6: Supporting students during change</b><span>12 p.m. online</span></div></li>
-      <li data-date="2026-11-09"><time>Mon, Nov 9</time><div class="what"><b>Info session 7: Choice schools &amp; programs</b><span>12 p.m. online</span></div></li>
-      <li data-date="2026-11-18"><time>Wed, Nov 18</time><div class="what"><b>Info session 8: Frequently asked questions</b><span>12 p.m. online</span></div></li>
-      <li data-date="2026-12-07"><time>Mon, Dec 7</time><div class="what"><b>School board study session</b><span>Boundary process update</span></div></li>
-      <li class="key" data-date="2026-12-10"><time>Dec 8–10</time><div class="what"><b>District open houses, round 1</b><span>Details to come from LWSD</span></div></li>
-      <li class="key" data-date="2027-01-29"><time>Jan 28–29</time><div class="what"><b>District open houses, round 2</b><span>Details to come from LWSD</span></div></li>
+      <li data-date="2026-12-07"><time>Mon, Dec 7</time><div class="what"><b>School board study session</b><span>Boundary process update: the board's first look at the draft scenarios</span></div></li>
+      <li data-date="2026-12-08"><time>Tue, Dec 8</time><div class="what"><b>Open houses: Juanita HS and Lake Washington HS</b><span>Commons, 6–8 p.m. Other feeder areas</span></div></li>
+      <li class="key" data-date="2026-12-09"><time>Wed, Dec 9</time><div class="what"><b>Open house: Redmond HS Commons, 6–8 p.m.</b><span>Our feeder area. Come, ask questions, and show the committee Wilder families care.</span></div></li>
+      <li data-date="2026-12-10"><time>Thu, Dec 10</time><div class="what"><b>Open house: Eastlake HS Commons</b><span>6–8 p.m. Other feeder area</span></div></li>
+      <li class="key" data-date="2026-12-18"><time>Fri, Dec 18</time><div class="what"><b>Feedback due on the draft scenarios</b><span>Last day to tell LWSD to keep Scenario C. <a href="https://tejoin.com/participate/671434576" target="_blank" rel="noopener">Send feedback</a></span></div></li>
+      <li data-date="2027-01-27"><time>January</time><div class="what"><b>Boundary committee meetings</b><span>The committee draws the next drafts</span></div></li>
+      <li class="key" data-date="2027-01-29"><time>Jan 28–29</time><div class="what"><b>Open House #2</b><span>First look at revised scenarios. Details to come from LWSD</span></div></li>
       <li data-date="2027-02-08"><time>Mon, Feb 8</time><div class="what"><b>School board study session</b><span>Boundary process update</span></div></li>
-      <li class="key" data-date="2027-03-22"><time>Mon, Mar 22</time><div class="what"><b>Final recommendation to the school board</b></div></li>
-      <li data-date="2028-09-01"><time>Sept 2028</time><div class="what"><b>Any approved changes take effect</b></div></li>
+      <li data-date="2027-02-28"><time>February</time><div class="what"><b>Boundary committee meetings</b><span>Recommendation is finalized</span></div></li>
+      <li class="key" data-date="2027-03-22"><time>Mon, Mar 22</time><div class="what"><b>Board meeting: final recommendation</b><span>The board's decision point</span></div></li>
+      <li data-date="2028-08-31"><time>Apr 2027–Aug 2028</time><div class="what"><b>Transition planning</b></div></li>
+      <li data-date="2028-09-01"><time>Sept 2028</time><div class="what"><b>Changes take effect for the 2028–29 school year</b></div></li>
     </ol>
-    <p class="note">Recordings of past sessions and the latest schedule are on <a href="https://www.lwsd.org/realignment" target="_blank" rel="noopener">LWSD's realignment page</a>. The district notes its timeline is subject to change.</p>
+    <p class="note">Source: <a href="https://www.lwsd.org/realignment/boundary-enrollment-realignment-timeline" target="_blank" rel="noopener">LWSD Boundary &amp; Enrollment Realignment Timeline</a>. The district notes its timeline is subject to change.</p>
   </div>
 </section>
 
@@ -273,10 +367,13 @@ Thank you for your work on this.
     <p class="eyebrow">Questions</p>
     <h2>Common questions</h2>
     <div class="faq">
-      <details><summary>Has Wilder been chosen for closure?</summary><p>No. No school has been named. The district has said each learning area should expect some change, and that one or more schools could be identified for closure. That's why we're speaking up now, while options are still being evaluated.</p></details>
-      <details><summary>Who makes the decision?</summary><p>The district's Boundary &amp; Enrollment Realignment Committee and the superintendent develop a recommendation. The elected school board takes it up on March 22, 2027.</p></details>
+      <details><summary>Is Wilder closing?</summary><p>Not decided. Wilder closes in two of three draft scenarios and stays open in Scenario C. So do Mann and Einstein: each closes in two and stays open in one.</p></details>
+      <details><summary>Where would my kids go?</summary><p>See the <a href="#family">table above</a> and check your street on the district maps.</p></details>
+      <details><summary>Why Scenario C?</summary><p>It's the district's own option that keeps Wilder open, fills it to a healthy level, and avoids splitting Wilder families across three schools.</p></details>
+      <details><summary>Are you against Mann or Einstein?</summary><p>No. We're making the case for Wilder, not against any other school or its families.</p></details>
+      <details><summary>What happens next?</summary><p>The committee reviews feedback and prepares new drafts. The school board makes the final decision, with the final recommendation going to the board on March 22, 2027.</p></details>
       <details><summary>Why not just move Wilder students to schools with space?</summary><p>Wilder is the only LWSD elementary in Woodinville, and every alternative is more than three miles away by road. Closing it moves our families farther than most closures would, adds bus costs, and risks families leaving the district altogether.</p></details>
-      <details><summary>I don't have kids at Wilder. Can I still help?</summary><p>Yes. Neighbors, alumni and future Wilder families are welcome to sign the petition and email the district.</p></details>
+      <details><summary>I don't have kids at Wilder. Can I still help?</summary><p>Yes. Neighbors, alumni and future Wilder families are welcome to send feedback, sign the petition and email the district.</p></details>
       <details><summary>Is this an official district page?</summary><p>No. This page is run by Wilder parents and neighbors and isn't affiliated with Lake Washington School District.</p></details>
     </div>
   </div>
@@ -287,8 +384,9 @@ Thank you for your work on this.
     <p>Organized by Wilder Elementary parents and neighbors. Not affiliated with Lake Washington School District.</p>
     <p>Sources:</p>
     <ul>
+      <li><a href="https://www.lwsd.org/realignment/december-2026-open-house-scenarios" target="_blank" rel="noopener">LWSD December 2026 draft scenarios</a>: <a href="https://resources.finalsite.net/images/v1796406428/lwsdorg/rtwssmyqpbl8tzd3fwpn/RedmondAreaDescriptionofCurrentSituation.pdf" target="_blank" rel="noopener">Redmond area current situation</a>, <a href="https://resources.finalsite.net/images/v1796406187/lwsdorg/b5wiz5yrmd3t8tpevs8l/RedmondAreaDescriptionofScenarioA.pdf" target="_blank" rel="noopener">Scenario A</a>, <a href="https://resources.finalsite.net/images/v1796406203/lwsdorg/qrlr8aycxtgtgafpxvpr/RedmondAreaDescriptionofScenarioB.pdf" target="_blank" rel="noopener">Scenario B</a>, <a href="https://resources.finalsite.net/images/v1796406223/lwsdorg/kotz8budzxhahx97hazx/RedmondAreaDescriptionofScenarioC.pdf" target="_blank" rel="noopener">Scenario C</a></li>
       <li><a href="https://www.lwsd.org/realignment" target="_blank" rel="noopener">LWSD Boundary &amp; Enrollment Realignment</a> and <a href="https://www.lwsd.org/realignment/boundary-enrollment-realignment-timeline" target="_blank" rel="noopener">timeline</a></li>
-      <li>LWSD capacity and enrollment table, October 2025 (Phase 1 Evaluation)</li>
+      <li>Distances: Google Maps, December 2026</li>
       <li><a href="https://www.schooldigger.com/go/WA/district/04230/search.aspx" target="_blank" rel="noopener">SchoolDigger rankings, 2026</a></li>
     </ul>
   </div>
