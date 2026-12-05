@@ -62,6 +62,15 @@ h1 span{color:var(--green)}
 .family .keep{color:var(--green);font-weight:700}
 .callout{border-left:4px solid var(--yellow);background:var(--surface);border-radius:0 8px 8px 0;padding:.75rem 1rem}
 .maps{display:flex;flex-wrap:wrap;gap:.4rem 1rem;font-size:.92rem}
+.compare{width:100%;border-collapse:collapse;font-size:.95rem;background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.compare th,.compare td{padding:.6rem .7rem;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
+.compare th:first-child,.compare td:first-child{text-align:left}
+.compare thead th{font-family:var(--display);background:var(--green-soft)}
+.compare tbody th{font-weight:600}
+.compare tr:last-child th,.compare tr:last-child td{border-bottom:0}
+.compare .c{background:var(--green-soft);color:var(--green);font-weight:700}
+.compare .over{color:#a33a1a;font-weight:700}
+@media (max-width:620px){.compare{font-size:.85rem}.compare th,.compare td{padding:.5rem .4rem}}
 @media (max-width:620px){
   .table-scroll{border:0;background:transparent;overflow:visible}
   .family{min-width:0}
@@ -206,6 +215,30 @@ footer ul{margin:0;padding-left:1.1rem}
       <a href="https://resources.finalsite.net/images/v1796170714/lwsdorg/aygtnfi8uxtl6oqzkxv8/EastRedAreaScenarioCMap.pdf" target="_blank" rel="noopener">Scenario C</a>
     </p>
     <p><b>Longer trips for our littlest learners.</b> Closing Wilder would send many families two to three times as far, and kindergartners would make that trip every day.</p>
+  </div>
+</section>
+
+<section id="compare">
+  <div class="wrap">
+    <p class="eyebrow">Compare the scenarios</p>
+    <h2>Scenario C keeps Wilder open without overcrowding a middle school</h2>
+    <p class="lede">All three scenarios close two elementary schools. Only Scenario C does it without pushing Timberline or Redmond Middle School over capacity.</p>
+    <table class="compare">
+      <thead>
+        <tr><th scope="col">Factor</th><th scope="col">Scenario A</th><th scope="col">Scenario B</th><th scope="col" class="c">Scenario C</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">Wilder</th><td>Closes</td><td>Closes</td><td class="c">Remains open</td></tr>
+        <tr><th scope="row">Elementary closures</th><td>2</td><td>2</td><td class="c">2</td></tr>
+        <tr><th scope="row">Elementary students affected</th><td>651</td><td>738</td><td class="c">702</td></tr>
+        <tr><th scope="row">Elementary utilization</th><td>88%</td><td>90%</td><td class="c">84%</td></tr>
+        <tr><th scope="row">Timberline MS utilization</th><td class="over">116%</td><td>75%</td><td class="c">92%</td></tr>
+        <tr><th scope="row">Redmond MS utilization</th><td>71%</td><td class="over">107%</td><td class="c">87%</td></tr>
+        <tr><th scope="row">Redmond HS utilization</th><td>106%</td><td>109%</td><td class="c">105%</td></tr>
+      </tbody>
+    </table>
+    <p>Under Scenario C, the district projects Wilder at 87–89% utilization through 2035–36.</p>
+    <p class="note">Utilization figures are for 2028–29, the first year the changes would take effect. Students affected is the district's approximate count of current elementary students whose school would change. Source: LWSD draft scenario documents for the Redmond feeder area (<a href="https://resources.finalsite.net/images/v1796406187/lwsdorg/b5wiz5yrmd3t8tpevs8l/RedmondAreaDescriptionofScenarioA.pdf" target="_blank" rel="noopener">A</a>, <a href="https://resources.finalsite.net/images/v1796406203/lwsdorg/qrlr8aycxtgtgafpxvpr/RedmondAreaDescriptionofScenarioB.pdf" target="_blank" rel="noopener">B</a>, <a href="https://resources.finalsite.net/images/v1796406223/lwsdorg/kotz8budzxhahx97hazx/RedmondAreaDescriptionofScenarioC.pdf" target="_blank" rel="noopener">C</a>), December 2026.</p>
   </div>
 </section>
 
