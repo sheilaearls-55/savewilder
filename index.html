@@ -50,6 +50,9 @@ h1 span{color:var(--green)}
 .status-block li::marker{color:var(--green)}
 .status-block .updated{font-size:.8rem;color:var(--muted)}
 .hero-headline{font-family:var(--display);font-size:clamp(1.5rem,4.2vw,2.1rem);font-weight:700;line-height:1.15;text-wrap:balance}
+.next-up{display:flex;flex-wrap:wrap;gap:.25rem .6rem;align-items:baseline;background:var(--yellow);color:var(--on-yellow);border-radius:10px;padding:.8rem 1rem;font-size:1rem}
+.next-up .lbl{font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.next-up a{color:var(--on-yellow);font-weight:700}
 .deadline{display:inline-block;background:var(--yellow);color:var(--on-yellow);font-weight:700;border-radius:6px;padding:0 .4rem}
 
 /* Family table */
@@ -177,8 +180,9 @@ footer ul{margin:0;padding-left:1.1rem}
     <div class="actions">
       <a class="btn btn-primary" href="https://tejoin.com/participate/671434576" target="_blank" rel="noopener">Send feedback to LWSD by Dec 18 →</a>
       <a class="btn btn-ghost" href="#family">See where your kids would go</a>
-      <a class="btn btn-ghost" href="#dates">Attend an open house</a>
+      <a class="btn btn-ghost" href="#dates">See key dates</a>
     </div>
+    <p class="next-up" id="next-up"><span class="lbl">Next date</span> <b id="next-when">Fri, Dec 18</b> <span id="next-what">Feedback due on the draft scenarios.</span> <a href="#dates">All dates</a></p>
     <div class="status-block">
       <p><b>Where things stand.</b> LWSD has released three draft scenarios for the Redmond High School feeder area, which includes Wilder. They are drafts, not final recommendations, and the district says public feedback will shape the next round.</p>
       <ul>
@@ -312,7 +316,7 @@ footer ul{margin:0;padding-left:1.1rem}
 <section id="help">
   <div class="wrap">
     <p class="eyebrow">How you can help</p>
-    <h2>Three things you can do before December 18</h2>
+    <h2>Three things you can do now</h2>
     <div class="steps">
       <div class="step">
         <h3>1. Tell LWSD to keep Wilder open. It takes 5 minutes.</h3>
@@ -344,8 +348,8 @@ footer ul{margin:0;padding-left:1.1rem}
       </div>
 
       <div class="step">
-        <h3>2. Come to the Redmond High School open house</h3>
-        <p><b>Wednesday, December 9, 6–8 p.m., Redmond High School Commons.</b> This is the session for Wilder's feeder area. Come, ask questions, and show the committee Wilder families care.</p>
+        <h3>2. Save the date for Open House #2</h3>
+        <p><b>January 28–29.</b> The district will share revised scenarios. Come see how Wilder is treated, ask questions, and show the committee Wilder families care. Details to come from LWSD.</p>
       </div>
 
       <div class="step">
@@ -444,10 +448,6 @@ Please publish expected bus ride times for every scenario, especially for kinder
     <p class="eyebrow">Key dates</p>
     <h2>What happens when</h2>
     <ol class="dates">
-      <li data-date="2026-12-07"><time>Mon, Dec 7</time><div class="what"><b>School board study session</b><span>Boundary process update: the board's first look at the draft scenarios</span></div></li>
-      <li data-date="2026-12-08"><time>Tue, Dec 8</time><div class="what"><b>Open houses: Juanita HS and Lake Washington HS</b><span>Commons, 6–8 p.m. Other feeder areas</span></div></li>
-      <li class="key" data-date="2026-12-09"><time>Wed, Dec 9</time><div class="what"><b>Open house: Redmond HS Commons, 6–8 p.m.</b><span>Our feeder area. Come, ask questions, and show the committee Wilder families care.</span></div></li>
-      <li data-date="2026-12-10"><time>Thu, Dec 10</time><div class="what"><b>Open house: Eastlake HS Commons</b><span>6–8 p.m. Other feeder area</span></div></li>
       <li class="key" data-date="2026-12-18"><time>Fri, Dec 18</time><div class="what"><b>Feedback due on the draft scenarios</b><span>Last day to tell LWSD to keep Wilder open. <a href="https://tejoin.com/participate/671434576" target="_blank" rel="noopener">Send feedback</a></span></div></li>
       <li data-date="2027-01-27"><time>January</time><div class="what"><b>Boundary committee meetings</b><span>The committee draws the next drafts</span></div></li>
       <li class="key" data-date="2027-01-29"><time>Jan 28–29</time><div class="what"><b>Open House #2</b><span>First look at revised scenarios. Details to come from LWSD</span></div></li>
@@ -515,7 +515,9 @@ Please publish expected bus ride times for every scenario, especially for kinder
   document.querySelectorAll('.dates li').forEach(function(li){
     var d = new Date(li.getAttribute('data-date') + 'T23:59:59');
     if(d < today){ li.classList.add('past'); }
-    else if(!foundNext){ li.classList.add('next'); foundNext = true; }
+    else if(!foundNext){ li.classList.add('next'); foundNext = true;
+      var w=document.getElementById('next-when'), t=document.getElementById('next-what'), tm=li.querySelector('time'), b=li.querySelector('.what b');
+      if(w&&tm) w.textContent=tm.textContent; if(t&&b) t.textContent=b.textContent+'.'; }
   });
 })();
 </script>
